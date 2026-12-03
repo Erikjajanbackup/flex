@@ -1,0 +1,176 @@
+{
+  "alcance": "Revisión textual de 24 errores fuera de fold de la corrida con semilla 20261013, candidato ambas_balanced. Hipótesis del asistente, no validación de mantenimiento. No se cambiaron etiquetas ni parámetros a partir de esta revisión.",
+  "semilla": 20261013,
+  "candidato": "ambas_balanced",
+  "casos": [
+    {
+      "fila_excel": 8800,
+      "real": "validation",
+      "predicha": "operation",
+      "causa": "Solapamiento entre actividades: validar, restablecer y operar",
+      "accion": "Definir cuándo un restablecimiento sin falla corresponde a Validation, Reset u Operation."
+    },
+    {
+      "fila_excel": 10431,
+      "real": "operation",
+      "predicha": "cooling valve",
+      "causa": "Actividad frente a componente: se abre una válvula cerrada",
+      "accion": "Definir si una válvula sin daño debe etiquetarse por componente o como operación."
+    },
+    {
+      "fila_excel": 2879,
+      "real": "operation",
+      "predicha": "validation",
+      "causa": "Descripción sin diagnóstico ni trabajo concreto",
+      "accion": "Pedir componente, síntoma y acción realizada; el turno o área que atendió no bastan."
+    },
+    {
+      "fila_excel": 326,
+      "real": "display wire",
+      "predicha": "can communication",
+      "causa": "Función del conector no identificada en Q",
+      "accion": "Confirmar si el conector pertenece a pantalla, comunicación o tarjeta; no inferirlo solo de alarma resuelta."
+    },
+    {
+      "fila_excel": 1101,
+      "real": "validation",
+      "predicha": "mold",
+      "causa": "Actividad y varios componentes en el mismo texto",
+      "accion": "Acordar prioridad entre validación, ajuste hidráulico y componente atendido."
+    },
+    {
+      "fila_excel": 3404,
+      "real": "security door",
+      "predicha": "door's switch",
+      "causa": "Conjunto de seguridad y microinterruptor descritos juntos",
+      "accion": "Definir si se etiqueta el conjunto o el dispositivo específico ajustado."
+    },
+    {
+      "fila_excel": 2232,
+      "real": "motor",
+      "predicha": "operation",
+      "causa": "El texto no identifica al motor como elemento fallado",
+      "accion": "Verificar etiqueta y completar diagnóstico; Q por sí sola no justifica Motor."
+    },
+    {
+      "fila_excel": 11141,
+      "real": "security door",
+      "predicha": "installation",
+      "causa": "Instalación como actividad frente a puerta como componente",
+      "accion": "Definir prioridad de dispositivo frente al verbo de la intervención."
+    },
+    {
+      "fila_excel": 6330,
+      "real": "ejector encoder",
+      "predicha": "process parameters",
+      "causa": "Describe leva y parámetros, sin mencionar encoder",
+      "accion": "Confirmar el dispositivo etiquetado y especificarlo en Q cuando sea la causa."
+    },
+    {
+      "fila_excel": 9343,
+      "real": "process parameters",
+      "predicha": "operation",
+      "causa": "Confusión del modelo entre ajuste de parámetros y actividad general",
+      "accion": "Revisar consistencia de ejemplos de cambios de parámetros frente a Operation."
+    },
+    {
+      "fila_excel": 10777,
+      "real": "reset",
+      "predicha": "operation",
+      "causa": "Confusión del modelo entre reinicio explícito y operación",
+      "accion": "Revisar criterio de Reset frente a Operation para reinicios y documentarlo."
+    },
+    {
+      "fila_excel": 1814,
+      "real": "installation",
+      "predicha": "mold",
+      "causa": "Corrección de conexión del molde: actividad frente a componente",
+      "accion": "Definir etiqueta principal para conexiones corregidas sin reemplazo."
+    },
+    {
+      "fila_excel": 10879,
+      "real": "mechanical seal",
+      "predicha": "breaker",
+      "causa": "Varios componentes e intervenciones: motor, sello y pastilla",
+      "accion": "Registrar causa principal y trabajos secundarios; evaluar etiquetado múltiple."
+    },
+    {
+      "fila_excel": 7384,
+      "real": "software",
+      "predicha": "operation",
+      "causa": "Reset y alarmas sin diagnóstico de software explícito",
+      "accion": "Confirmar por qué se etiquetó Software y distinguir síntoma de causa."
+    },
+    {
+      "fila_excel": 8708,
+      "real": "process parameters",
+      "predicha": "operation",
+      "causa": "Confusión pese a un parámetro y valores concretos",
+      "accion": "Revisar ejemplos contradictorios de cambios de parámetros; conservar 33, 43 y low P."
+    },
+    {
+      "fila_excel": 7503,
+      "real": "electrical connector",
+      "predicha": "can communication",
+      "causa": "Conector explícito, pero función eléctrica o de comunicación no detallada",
+      "accion": "Añadir identificador técnico o función del conector y validar criterio de clasificación."
+    },
+    {
+      "fila_excel": 3839,
+      "real": "resine leak",
+      "predicha": "installation",
+      "causa": "Jerga local y varias acciones; fuga no descrita de forma explícita",
+      "accion": "Validar significado de puerquito y registrar síntoma, causa y acción por separado."
+    },
+    {
+      "fila_excel": 9980,
+      "real": "door's switch",
+      "predicha": "security door",
+      "causa": "Descripción del conjunto con bisagra, riel, relevador y señal",
+      "accion": "Identificar explícitamente el dispositivo fallado y la prioridad entre conjunto y componente."
+    },
+    {
+      "fila_excel": 9079,
+      "real": "can communication",
+      "predicha": "io board",
+      "causa": "Q menciona entradas/salidas y conectores, no el enlace CAN",
+      "accion": "Confirmar función del cableado y etiqueta; documentar si la falla afecta comunicación."
+    },
+    {
+      "fila_excel": 1861,
+      "real": "motor",
+      "predicha": "operation",
+      "causa": "Varios cambios de equipo sin identificación clara del motor fallado",
+      "accion": "Indicar el componente diagnosticado y separar sustituciones fallidas de la reparación final."
+    },
+    {
+      "fila_excel": 8105,
+      "real": "nozzle heater",
+      "predicha": "resine leak",
+      "causa": "Varias fallas: resistencia rota, pastilla, termopares y material",
+      "accion": "Definir falla principal y registrar causas o componentes secundarios por separado."
+    },
+    {
+      "fila_excel": 3437,
+      "real": "alignment",
+      "predicha": "ejector encoder",
+      "causa": "Varias acciones y confusión de encoder de inyección con expulsión",
+      "accion": "Separar eventos y reforzar identificación de inyección/expulsión; no fusionar estos dispositivos."
+    },
+    {
+      "fila_excel": 9465,
+      "real": "screw cleaning",
+      "predicha": "ejector encoder",
+      "causa": "La etiqueta de limpieza no está sustentada explícitamente en Q",
+      "accion": "Revisar etiqueta con mantenimiento y registrar si se limpió el husillo o solo se ajustó el conector."
+    },
+    {
+      "fila_excel": 8444,
+      "real": "c axis sensor",
+      "predicha": "load sensor",
+      "causa": "Descripción genérica: se ajusta sensor; no se identifica eje ni sensor",
+      "accion": "Exigir identificador del sensor y eje en Q; no se pueden recuperar del texto actual."
+    }
+  ],
+  "fuente_sha256": "dc7ae5ffd74505725fce50740d45759700424995ef019d8599eaf277413976b3"
+}

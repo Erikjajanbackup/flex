@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "estado": "provisional",
+  "validado_por_mantenimiento": false,
+  "nota": "Cuatro equivalencias autorizadas para experimentación. Pendiente validación de un responsable de mantenimiento. No fusiona ejes, zonas, actividades con componentes ni equivalencias adicionales.",
+  "equivalencias": [
+    {"origen": "alaignment", "destino": "alignment", "motivo": "Posible error ortográfico"},
+    {"origen": "calibration parameter", "destino": "calibration parameters", "motivo": "Singular/plural"},
+    {"origen": "process parameter", "destino": "process parameters", "motivo": "Singular/plural"},
+    {"origen": "power wire", "destino": "power wires", "motivo": "Singular/plural; confirmar significado técnico"}
+  ]
+}
