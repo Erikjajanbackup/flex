@@ -1,5 +1,48 @@
 # FLEXCHALLENGE
 
+Piloto de mantenimiento para Flex. El equipo evaluó tres tareas con registros históricos: priorizar alertas de paro para las próximas 24 horas, estimar la duración de un paro al iniciarse y sugerir una categoría al cerrar un ticket.
+
+- [Reporte para Flex y revisión de los 15 indicadores](docs/reporte-flex.md)
+- [Correcciones por módulo](#correcciones)
+- [Instalación y estructura](#instalación-y-estructura)
+- [Reproducción del reporte de validación](#entrega-de-validación-reproducible)
+- [Análisis exploratorio](EDA_mantenimiento.ipynb)
+
+## Correcciones
+
+La tabla reúne cambios verificables en el proyecto. La atribución a cada profesor está pendiente de cotejar con las devoluciones originales de las actividades intermedias.
+
+| Módulo | Cambio verificable | Evidencia | Comentario del profesor |
+| --- | --- | --- | --- |
+| Reto | Se distinguieron los tres momentos de predicción y se documentaron los límites del piloto, las métricas y las preguntas que Flex debe validar. | [Reporte para Flex](docs/reporte-flex.md#alcance-y-requerimientos) | Pendiente de cotejo |
+| 1. Big Data | Se documentó el tamaño de los extractos, el procesamiento por lotes y por qué el piloto cabe en una sola máquina. | [Almacenamiento y manejo](docs/reporte-flex.md#datos-almacenamiento-y-big-data) | Pendiente de cotejo |
+| 2. Técnicas y arquitecturas de deep learning | Se añadieron variables de recurrencia y se compararon variantes de regresión logística, árboles y su combinación. Se documentó la decisión de no entrenar una red neuronal en este piloto. | [Alertas](#alertas-de-paro-con-24-horas-de-antelación) y [decisión sobre deep learning](docs/reporte-flex.md#decisión-sobre-deep-learning) | Pendiente de cotejo |
+| 4. Cómputo en la nube | Se describieron las claves de las fuentes, las salidas por corrida y un diseño por lotes para una eventual operación en infraestructura del socio. | [Diseño de datos](docs/reporte-flex.md#datos-almacenamiento-y-big-data) | Pendiente de cotejo |
+| 5. Estadística avanzada para la ciencia de datos | Se detalló el benchmark de regresión logística y se documentó la separación entre validación temporal y reserva. | [Benchmark y evaluación](docs/reporte-flex.md#benchmark-de-regresión-logística) | Pendiente de cotejo |
+
+Para cerrar el registro de cada actividad, anotar el profesor, fecha, comentario original o enlace a la devolución, cambio aplicado y evidencia. Si hubo varios comentarios en el mismo módulo, registrar cada uno por separado.
+
+## Instalación y estructura
+
+Desde la raíz del proyecto, con Python 3.12 y PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-clasificacion.txt "pandas>=2.2,<4" "reportlab>=4,<5"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Esta instalación cubre los scripts de las tres tareas, las pruebas y el PDF de validación. `requirements.txt` incluye también las dependencias del notebook exploratorio.
+
+| Ruta | Contenido |
+| --- | --- |
+| [`docs/`](docs/reporte-flex.md) | Reporte para Flex y evidencia de la rúbrica. |
+| `data/` | Los dos libros fuente. |
+| [`predecir_paros.py`](predecir_paros.py) y [`mantenimiento_predictivo.py`](mantenimiento_predictivo.py) | Alertas de 24 horas y estimación de duración, respectivamente. |
+| [`clasificador_tickets.py`](clasificador_tickets.py) y [`optimizar_clasificador.py`](optimizar_clasificador.py) | Clasificación de tickets y comparación de configuraciones. |
+| [`pipeline_validacion.py`](pipeline_validacion.py) y [`generar_reporte_validacion.py`](generar_reporte_validacion.py) | Exportación y validación de tickets, y generación del PDF comparativo. |
+| `tests/` | Pruebas automatizadas de las tres tareas. |
+
 ## Alertas de paro con 24 horas de antelación
 
 `predecir_paros.py` prioriza hasta cinco etiquetas `Equipo` cada día a las 07:00, hora local. Estima si habrá al menos un paro registrado en las próximas 24 horas. El objetivo incluye mantenimiento correctivo y fallas de mantenimiento durante un cambio de modelo. Se excluyen los grupos con un paro abierto a la hora de emitir la alerta. El piloto incluye las 73 etiquetas con al menos cinco aperturas durante los primeros 90 días del histórico.
@@ -31,16 +74,13 @@ El modo `--alta-confianza` usa un umbral de puntaje de **0.28** con los árboles
 .\.venv\Scripts\python.exe predecir_paros.py predecir --fecha 2026-08-18 --alta-confianza
 ```
 
-Los comandos usan `requirements.txt`. Se puede pasar `--archivo` con el libro o un CSV UTF-8 con `Equipo`, `Opened`, `Update` y `Reason`. La evaluación escribe `informe.json`, `alertas_reserva.csv` y `modelo.joblib` en `salidas/alertas_paros/`. El segundo comando muestra un ejemplo histórico con el modelo ajustado antes de la reserva y la última apertura disponible al emitir el pronóstico.
+Se puede pasar `--archivo` con el libro o un CSV UTF-8 con `Equipo`, `Opened`, `Update` y `Reason`. La evaluación escribe `informe.json`, `alertas_reserva.csv` y `modelo.joblib` en `salidas/alertas_paros/`. El segundo comando muestra un ejemplo histórico con el modelo ajustado antes de la reserva y la última apertura disponible al emitir el pronóstico.
 
 ## Entrega de validación reproducible
 
 El reporte de cinco páginas se genera en `output/pdf/reporte_validacion_mantenimiento.pdf` y reúne la clasificación de tickets al cierre y la estimación de duración de paros al inicio. Los libros de `data/` son las fuentes disponibles en el repositorio. Los comandos `exportar` proyectan sus columnas originales a CSV sin modificar los libros. Si ya tienes los CSV con esos encabezados, pasa sus rutas directamente a `validar` y `entrenar`.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-clasificacion.txt "pandas>=2.2,<4" "reportlab>=4,<5"
-
 # Tickets, hoja Data. CSV con Number, Work Description (Close Details), Dispositivo.
 .\.venv\Scripts\python.exe pipeline_validacion.py exportar salidas/validacion_tickets/tickets_original.csv
 .\.venv\Scripts\python.exe pipeline_validacion.py validar salidas/validacion_tickets/tickets_original.csv
@@ -74,7 +114,6 @@ La selección se hizo por error absoluto medio (MAE) en dos ventanas de tres mes
 La mediana por `Equipo` usa la mediana global si hay menos de 20 intervalos históricos con esa etiqueta. La mejora en reserva frente a la mediana global fue de 0.3 minutos. El percentil 90 del error absoluto fue de 90.2 minutos y la estimación quedó 27.4 minutos por debajo de la duración real en promedio. El experimento mide duración desde el inicio del paro. Anticipar fallas antes de que ocurra un paro requiere otra variable objetivo y un historial que permita observar también los periodos sin falla.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe mantenimiento_predictivo.py entrenar
 .\.venv\Scripts\python.exe mantenimiento_predictivo.py predecir --equipo 'La Mole' --inicio '2026-11-09 09:00'
 ```
@@ -112,9 +151,6 @@ La optimización genera el informe completo en `salidas/optimizacion/resumen.md`
 Desde la raíz del proyecto, en PowerShell:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-clasificacion.txt
-
 # Repetir búsqueda, selección y evaluación por grupos
 .\.venv\Scripts\python.exe clasificador_tickets.py optimizar
 
@@ -123,9 +159,6 @@ python -m venv .venv
 
 # Clasificar Q y exportar CSV sin modificar AB
 .\.venv\Scripts\python.exe clasificador_tickets.py archivo
-
-# Pruebas
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 El modelo activo está en `modelos/clasificador_tickets.joblib`. El modelo anterior se conservó en `modelos/clasificador_tickets_antes_optimizacion.joblib` y se puede usar mediante `--modelo`. Los modelos y las salidas son archivos generados excluidos de Git; deben generarse en otra copia del proyecto. Cargar únicamente modelos propios o de confianza.
